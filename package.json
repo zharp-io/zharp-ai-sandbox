@@ -1,0 +1,11 @@
+{
+  "name": "checkout-service",
+  "version": "2.3.0",
+  "private": true,
+  "description": "Sandbox checkout API for testing Zharp AI diagnoses and fix PRs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/"
+  }
+}
