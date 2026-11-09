@@ -10,7 +10,7 @@ class PaymentTimeoutError extends Error {
 /** Charge a card through the payment provider, giving up after the configured timeout. */
 async function chargeCard({ amount, currency, token }) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), config.timeoutSeconds * 10);
+  const timer = setTimeout(() => controller.abort(), config.timeoutSeconds * 1000);
   try {
     const response = await fetch(`${config.baseUrl}/v1/charges`, {
       method: 'POST',
