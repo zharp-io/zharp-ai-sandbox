@@ -7,10 +7,15 @@ class PaymentTimeoutError extends Error {
   }
 }
 
+/** Convert a timeout in seconds to the milliseconds that setTimeout expects. */
+function timeoutToMilliseconds(seconds) {
+  return seconds * 1000;
+}
+
 /** Charge a card through the payment provider, giving up after the configured timeout. */
 async function chargeCard({ amount, currency, token }) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), config.timeoutSeconds * 10);
+  const timer = setTimeout(() => controller.abort(), timeoutToMilliseconds(config.timeoutSeconds));
   try {
     const response = await fetch(`${config.baseUrl}/v1/charges`, {
       method: 'POST',
@@ -28,4 +33,4 @@ async function chargeCard({ amount, currency, token }) {
   }
 }
 
-module.exports = { chargeCard, PaymentTimeoutError };
+module.exports = { chargeCard, PaymentTimeoutError, timeoutToMilliseconds };
